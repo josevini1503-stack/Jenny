@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no"/>
+  <title>Para Jenny</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    /* Corazones flotantes de fondo */
+    .heart-bg {
+      position: fixed;
+      font-size: 30px;
+      opacity: 0.15;
+      animation: float 15s infinite;
+      pointer-events: none;
+      color: #fff;
+    }
+
+    .heart-bg:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+    .heart-bg:nth-child(2) { left: 80%; top: 30%; animation-delay: 3s; }
+    .heart-bg:nth-child(3) { left: 20%; top: 70%; animation-delay: 6s; }
+    .heart-bg:nth-child(4) { left: 70%; top: 60%; animation-delay: 9s; }
+    .heart-bg:nth-child(5) { left: 50%; top: 10%; animation-delay: 12s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(10deg); }
+    }
+
+    /* Contenedor principal */
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 50px 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      position: relative;
+      animation: fadeIn 1s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Decoración superior */
+    .decoration-top {
+      font-size: 50px;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    h3 {
+      color: #333;
+      font-size: 22px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      font-weight: 400;
+      padding: 0 10px;
+    }
+
+    .highlight {
+      color: #e91e63;
+      font-weight: 600;
+    }
+
+    /* Contenedor de enlaces */
+    .links-container {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    /* Estilo de enlaces */
+    .gift-link {
+      display: block;
+      padding: 20px 30px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 20px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(245, 87, 108, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gift-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.5s ease;
+    }
+
+    .gift-link:hover::before {
+      left: 100%;
+    }
+
+    .gift-link:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(245, 87, 108, 0.5);
+    }
+
+    .gift-link:active {
+      transform: translateY(-2px);
+    }
+
+    .birthday-link {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      box-shadow: 0 10px 25px rgba(250, 112, 154, 0.3);
+    }
+
+    .valentine-link {
+      background: linear-gradient(135deg, #e91e63 0%, #ff6b9d 100%);
+      box-shadow: 0 10px 25px rgba(233, 30, 99, 0.3);
+      position: relative;
+    }
+
+    .locked {
+      opacity: 0.9;
+    }
+
+    .locked::after {
+      content: '🔒';
+      margin-left: 10px;
+      font-size: 18px;
+    }
+
+    .icon {
+      margin-right: 10px;
+      font-size: 24px;
+    }
+
+    /* Mensaje final */
+    .footer-message {
+      margin-top: 40px;
+      color: #666;
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    .footer-message .heart {
+      color: #e91e63;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      10%, 30% { transform: scale(1.1); }
+      20%, 40% { transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .container {
+        padding: 40px 25px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      .gift-link {
+        font-size: 18px;
+        padding: 18px 25px;
+      }
+
+      .decoration-top {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Corazones de fondo -->
+  <div class="heart-bg">💖</div>
+  <div class="heart-bg">💕</div>
+  <div class="heart-bg">💗</div>
+  <div class="heart-bg">💝</div>
+  <div class="heart-bg">💖</div>
+
+  <div class="container">
+    <div class="decoration-top">🎁✨💝✨🎁</div>
+    
+    <h3>
+      Holaaaaaa Jenny, la verdad no sabía bien qué darte y se me hacía complicado conseguir algo, 
+      así que hice lo que <span class="highlight">mejor sé hacer</span> 💕
+    </h3>
+
+    <div class="links-container">
+      <a href="Cumpleanos.html">
+        <span class="icon">🎂</span>
+        ¡Feliz Cumpleaños!
+        <span class="icon">🎉</span>
+      </a>
+
+      <a href="San Valetín.html">
+        <span class="icon">💌</span>
+        Feliz San Valentín
+        <span class="icon">💕</span>
+      </a>
+    </div>
+
+    <div class="footer-message">
+      Hecho con mucho cariño y aprecio. <span class="heart">♥</span>
+    </div>
+  </div>
+
+  <script>
+    // Evitar que se abra el enlace de San Valentín antes del 14 de febrero
+    document.querySelector('.valentine-link').addEventListener('click', function(e) {
+      const hoy = new Date();
+      const diaValentin = new Date(hoy.getFullYear(), 1, 14); // Mes 1 = Febrero
+      
+      if (hoy < diaValentin) {
+        e.preventDefault();
+        alert('¡Todavía no! 😊\nEste regalo es para el 14 de febrero 💕');
+      }
+    });
+  </script>
+</body>
+</html>
